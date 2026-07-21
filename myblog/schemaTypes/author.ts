@@ -17,5 +17,14 @@ export const authorType = defineType({
       title: 'Bio',
       type: 'text',
     }),
+
+    defineField({
+      name: 'image',
+      title: 'Image',
+      type: 'image',
+      options: {
+        hotspot: true,
+      },
+    }),
   ],
 })

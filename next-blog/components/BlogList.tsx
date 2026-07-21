@@ -14,7 +14,7 @@ type BlogListProps = {
 export default function BlogList({ posts, locale }: BlogListProps) {
   if (!posts || posts.length === 0) return null;
 
-  // Make sure we have at least 6 posts for the catalog layout
+  // Make sure we have at least 6 posts for index mapping safety
   const safePosts = [...posts];
   while (safePosts.length < 6) {
     safePosts.push(...posts);
@@ -39,25 +39,29 @@ export default function BlogList({ posts, locale }: BlogListProps) {
       case "hi":
         return (
           <>
-            भविष्य का <br /> निर्माण
+            भविष्य का <br />
+            निर्माण
           </>
         );
       case "de":
         return (
           <>
-            DIE ZUKUNFT <br /> BAUEN
+            DIE ZUKUNFT <br />
+            BAUEN
           </>
         );
       case "es":
         return (
           <>
-            CONSTRUYENDO <br /> EL FUTURO
+            CONSTRUYENDO <br />
+            EL FUTURO
           </>
         );
       default:
         return (
           <>
-            BUILDING <br /> THE FUTURE
+            BUILDING <br />
+            THE FUTURE
           </>
         );
     }
@@ -135,6 +139,13 @@ export default function BlogList({ posts, locale }: BlogListProps) {
 
   const seating = getSeatingText();
 
+  // Author Portrait Photo Logic: Use Sanity Author Image, or fall back to the 4th post's cover image
+  const authorPortraitUrl = safePosts[0]?.author?.image 
+    ? urlFor(safePosts[0].author.image).width(500).height(625).url()
+    : (safePosts[3]?.image 
+        ? urlFor(safePosts[3].image).width(500).height(625).url()
+        : null);
+
   return (
     <div className="space-y-24 text-[10px] font-black uppercase tracking-[0.18em] text-[#e31c1c]">
       {/* Row 1 Grid: Columns 1, 2, 3 */}
@@ -208,9 +219,9 @@ export default function BlogList({ posts, locale }: BlogListProps) {
         <div className="space-y-6">
           {/* Portrait Photo */}
           <div className="w-full aspect-4/5 bg-gray-100 overflow-hidden relative">
-            {safePosts[0]?.image ? (
+            {authorPortraitUrl ? (
               <Image
-                src={urlFor(safePosts[0].image).width(500).height(625).url()}
+                src={authorPortraitUrl}
                 alt="Developer Profile"
                 width={500}
                 height={625}
@@ -256,13 +267,13 @@ export default function BlogList({ posts, locale }: BlogListProps) {
       {/* Row 2 Grid: Columns 4, 5, 6 */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-16 items-start pt-12 border-t border-[#e31c1c]/10">
         {/* Column 4: Architecture Card */}
-        <Link href={`/${locale}/blog/${safePosts[2]?.slug}`} className="group block w-full">
+        <Link href={`/${locale}/blog/${safePosts[3]?.slug}`} className="group block w-full">
           <div className="space-y-6">
             <div className="w-full aspect-square bg-[#fff0f2] flex items-center justify-center p-12 transition-transform duration-200 group-hover:scale-[1.01]">
               <div className="relative w-[70%] aspect-square">
-                {safePosts[2]?.image ? (
+                {safePosts[3]?.image ? (
                   <Image
-                    src={urlFor(safePosts[2].image).width(400).height(400).url()}
+                    src={urlFor(safePosts[3].image).width(400).height(400).url()}
                     alt="Architecture Blueprint"
                     width={400}
                     height={400}
@@ -279,7 +290,7 @@ export default function BlogList({ posts, locale }: BlogListProps) {
                 {seating.cat}
               </div>
               <h3 className="text-sm font-black tracking-wider uppercase leading-snug text-[#e31c1c] max-w-xs mx-auto">
-                {safePosts[2]?.title}
+                {safePosts[3]?.title}
               </h3>
               <div className="pt-2">
                 <span className="inline-block px-8 py-2 border border-[#e31c1c] text-[#e31c1c] rounded-full text-[9px] font-black uppercase tracking-[0.2em] bg-white group-hover:bg-[#e31c1c] group-hover:text-white transition-colors cursor-pointer">
@@ -292,19 +303,19 @@ export default function BlogList({ posts, locale }: BlogListProps) {
 
         {/* Column 5: Code Card */}
         <div className="w-full">
-          {safePosts[3] && (
-            <BlogCard post={safePosts[3]} locale={locale} buttonText="CODE" />
+          {safePosts[4] && (
+            <BlogCard post={safePosts[4]} locale={locale} buttonText="CODE" />
           )}
         </div>
 
         {/* Column 6: Stacked double column (highlights) */}
         <div className="space-y-16">
           {/* Stack 1 */}
-          <Link href={`/${locale}/blog/${safePosts[4]?.slug}`} className="group grid grid-cols-12 gap-4 items-start">
+          <Link href={`/${locale}/blog/${safePosts[1]?.slug}`} className="group grid grid-cols-12 gap-4 items-start">
             <div className="col-span-5 aspect-square bg-gray-50 overflow-hidden">
-              {safePosts[4]?.image ? (
+              {safePosts[1]?.image ? (
                 <Image
-                  src={urlFor(safePosts[4].image).width(200).height(200).url()}
+                  src={urlFor(safePosts[1].image).width(200).height(200).url()}
                   alt="Highlight Stack 1"
                   width={200}
                   height={200}
@@ -319,10 +330,10 @@ export default function BlogList({ posts, locale }: BlogListProps) {
                 {getStack1Cat()}
               </div>
               <h4 className="text-[11px] font-black uppercase tracking-wider text-[#e31c1c] leading-tight line-clamp-2">
-                {safePosts[4]?.title}
+                {safePosts[1]?.title}
               </h4>
               <div className="text-gray-400 font-bold text-[8px]">
-                {formatDate(safePosts[4]?.publishedAt)}
+                {formatDate(safePosts[1]?.publishedAt)}
               </div>
               <div className="pt-1">
                 <span className="inline-block px-4 py-1.5 border border-[#e31c1c] text-[#e31c1c] rounded-full text-[8px] font-black uppercase tracking-[0.2em] bg-white group-hover:bg-[#e31c1c] group-hover:text-white transition-colors cursor-pointer">
@@ -333,11 +344,11 @@ export default function BlogList({ posts, locale }: BlogListProps) {
           </Link>
 
           {/* Stack 2 */}
-          <Link href={`/${locale}/blog/${safePosts[5]?.slug}`} className="group grid grid-cols-12 gap-4 items-start">
+          <Link href={`/${locale}/blog/[slug]`} as={`/${locale}/blog/${safePosts[3]?.slug}`} className="group grid grid-cols-12 gap-4 items-start">
             <div className="col-span-5 aspect-square bg-gray-50 overflow-hidden">
-              {safePosts[5]?.image ? (
+              {safePosts[3]?.image ? (
                 <Image
-                  src={urlFor(safePosts[5].image).width(200).height(200).url()}
+                  src={urlFor(safePosts[3].image).width(200).height(200).url()}
                   alt="Highlight Stack 2"
                   width={200}
                   height={200}
@@ -352,10 +363,10 @@ export default function BlogList({ posts, locale }: BlogListProps) {
                 {getStack2Cat()}
               </div>
               <h4 className="text-[11px] font-black uppercase tracking-wider text-[#e31c1c] leading-tight line-clamp-2">
-                {safePosts[5]?.title}
+                {safePosts[3]?.title}
               </h4>
               <div className="text-gray-400 font-bold text-[8px]">
-                {formatDate(safePosts[5]?.publishedAt)}
+                {formatDate(safePosts[3]?.publishedAt)}
               </div>
               <div className="pt-1">
                 <span className="inline-block px-4 py-1.5 border border-[#e31c1c] text-[#e31c1c] rounded-full text-[8px] font-black uppercase tracking-[0.2em] bg-white group-hover:bg-[#e31c1c] group-hover:text-white transition-colors cursor-pointer">

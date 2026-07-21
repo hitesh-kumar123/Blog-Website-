@@ -9,7 +9,8 @@ export const POSTS_QUERY = `*[_type == "post" && (language == "en" || !defined(l
       publishedAt,
       author->{
         name,
-        bio
+        bio,
+        image
       }
     },
     {
@@ -21,7 +22,8 @@ export const POSTS_QUERY = `*[_type == "post" && (language == "en" || !defined(l
       publishedAt,
       author->{
         name,
-        bio
+        bio,
+        image
       }
     }
   )
@@ -36,7 +38,8 @@ export const POST_QUERY = `*[_type == "post" && slug.current == $slug && (langua
   publishedAt,
   author->{
     name,
-    bio
+    bio,
+    image
   },
   "translations": *[_type == "translation.metadata" && references(^._id)][0].translations[]{
     "language": _key,
@@ -54,7 +57,8 @@ export const RELATED_POSTS_QUERY = `*[_type == "post" && (language == "en" || !d
       language,
       publishedAt,
       author->{
-        name
+        name,
+        image
       }
     },
     {
@@ -65,7 +69,8 @@ export const RELATED_POSTS_QUERY = `*[_type == "post" && (language == "en" || !d
       language,
       publishedAt,
       author->{
-        name
+        name,
+        image
       }
     }
   )
