@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+    --primary: 358 84% 50%; /* Diabla Red #e31c1c */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 0%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 358 84% 50%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 84% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 358 84% 50%; /* Red borders by default */
+    --input: 358 84% 50%;
+    --ring: 358 84% 50%;
+    --radius: 9999px; /* Rounded pill structures where needed */
+  }
+}
+
+* {
+  border-color: hsl(var(--border));
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.15s ease;
+}
+
+body {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+/* Custom Diabla Red Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #ffffff;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #e31c1c;
+  border-radius: 9999px;
+  border: 2px solid #ffffff;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b01010;
+}
+
+/* Diabla Layout Helpers */
+.diabla-red-text {
+  color: #e31c1c !important;
+}
+
+.diabla-red-border {
+  border-color: #e31c1c !important;
+}
+
+.diabla-red-bg {
+  background-color: #e31c1c !important;
+}
+
+.diabla-pill-btn {
+  display: inline-block;
+  text-transform: uppercase;
+  font-weight: 800;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  padding: 8px 24px;
+  border: 1px solid #e31c1c;
+  color: #e31c1c;
+  background-color: #ffffff;
+  border-radius: 9999px;
+  text-align: center;
+  transition: all 0.2s ease-in-out;
+}
+
+.diabla-pill-btn:hover {
+  background-color: #e31c1c;
+  color: #ffffff;
+}
+
+.diabla-uppercase-title {
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #e31c1c;
+}
