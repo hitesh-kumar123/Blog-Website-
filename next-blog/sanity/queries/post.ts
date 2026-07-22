@@ -1,35 +1,19 @@
-export const POSTS_QUERY = `*[_type == "post" && (language == "en" || !defined(language))] | order(publishedAt desc){
-  ...coalesce(
-    *[_type == "translation.metadata" && references(^._id)][0].translations[_key == $locale].value->{
-      title,
-      description,
-      image,
-      "slug": slug.current,
-      language,
-      publishedAt,
-      author->{
-        name,
-        bio,
-        image
-      }
-    },
-    {
-      title,
-      description,
-      image,
-      "slug": slug.current,
-      language,
-      publishedAt,
-      author->{
-        name,
-        bio,
-        image
-      }
+export const POSTS_QUERY = `*[_type == "post" && (language == "en" || !defined(language) || !(_id in *[_type == "translation.metadata"].translations[].value._ref))] | order(publishedAt desc){
+  _id,
+  "translation": *[_type == "translation.metadata" && (references(^._id) || references(string::split(^._id, "drafts.")[1]) || references("drafts." + ^._id))][0].translations[_key == $locale].value->{
+    _id,
+    title,
+    description,
+    image,
+    "slug": slug.current,
+    language,
+    publishedAt,
+    author->{
+      name,
+      bio,
+      image
     }
-  )
-}`;
-
-export const POST_QUERY = `*[_type == "post" && slug.current == $slug && (language == $locale || (!defined(language) && $locale == "en"))][0]{
+  },
   title,
   description,
   image,
@@ -40,38 +24,82 @@ export const POST_QUERY = `*[_type == "post" && slug.current == $slug && (langua
     name,
     bio,
     image
-  },
-  "translations": *[_type == "translation.metadata" && references(^._id)][0].translations[]{
-    "language": _key,
-    "slug": value->slug.current
   }
+} | {
+  "_id": coalesce(translation._id, _id),
+  "title": coalesce(translation.title, title),
+  "description": coalesce(translation.description, description),
+  "image": coalesce(translation.image, image),
+  "slug": coalesce(translation.slug, slug),
+  "language": coalesce(translation.language, language, "en"),
+  "publishedAt": coalesce(translation.publishedAt, publishedAt),
+  "author": coalesce(translation.author, author)
 }`;
 
-export const RELATED_POSTS_QUERY = `*[_type == "post" && (language == "en" || !defined(language)) && slug.current != $slug] | order(publishedAt desc)[0...3]{
-  ...coalesce(
-    *[_type == "translation.metadata" && references(^._id)][0].translations[_key == $locale].value->{
-      title,
-      description,
-      image,
-      "slug": slug.current,
-      language,
-      publishedAt,
-      author->{
-        name,
-        image
-      }
-    },
-    {
-      title,
-      description,
-      image,
-      "slug": slug.current,
-      language,
-      publishedAt,
-      author->{
-        name,
-        image
-      }
+export const POST_QUERY = `*[_type == "post" && slug.current == $slug][0]{
+  "base": *,
+  "translation": *[_type == "translation.metadata" && (references(^._id) || references(string::split(^._id, "drafts.")[1]) || references("drafts." + ^._id))][0].translations[_key == $locale].value->{
+    _id,
+    title,
+    description,
+    image,
+    "slug": slug.current,
+    language,
+    publishedAt,
+    author->{
+      name,
+      bio,
+      image
     }
-  )
+  },
+  "translations": *[_type == "translation.metadata" && (references(^._id) || references(string::split(^._id, "drafts.")[1]) || references("drafts." + ^._id))][0].translations[]{
+    "language": _key,
+    "slug": coalesce(value->slug.current, ^.slug.current)
+  }
+} | {
+  "_id": coalesce(translation._id, base._id),
+  "title": coalesce(translation.title, base.title),
+  "description": coalesce(translation.description, base.description),
+  "image": coalesce(translation.image, base.image),
+  "slug": coalesce(translation.slug, base.slug.current),
+  "language": coalesce(translation.language, base.language, "en"),
+  "publishedAt": coalesce(translation.publishedAt, base.publishedAt),
+  "author": coalesce(translation.author, base.author->{ name, bio, image }),
+  "translations": translations
+}`;
+
+export const RELATED_POSTS_QUERY = `*[_type == "post" && slug.current != $slug && (language == "en" || !defined(language) || !(_id in *[_type == "translation.metadata"].translations[].value._ref))] | order(publishedAt desc)[0...3]{
+  _id,
+  "translation": *[_type == "translation.metadata" && (references(^._id) || references(string::split(^._id, "drafts.")[1]) || references("drafts." + ^._id))][0].translations[_key == $locale].value->{
+    _id,
+    title,
+    description,
+    image,
+    "slug": slug.current,
+    language,
+    publishedAt,
+    author->{
+      name,
+      image
+    }
+  },
+  title,
+  description,
+  image,
+  "slug": slug.current,
+  language,
+  publishedAt,
+  author->{
+    name,
+    image
+  }
+} | {
+  "_id": coalesce(translation._id, _id),
+  "title": coalesce(translation.title, title),
+  "description": coalesce(translation.description, description),
+  "image": coalesce(translation.image, image),
+  "slug": coalesce(translation.slug, slug),
+  "language": coalesce(translation.language, language, "en"),
+  "publishedAt": coalesce(translation.publishedAt, publishedAt),
+  "author": coalesce(translation.author, author)
 }`;

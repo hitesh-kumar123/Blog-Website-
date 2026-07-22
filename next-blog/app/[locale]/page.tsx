@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { client } from "@/sanity/lib/client";
 import { POSTS_QUERY } from "@/sanity/queries/post";
 import BlogList from "@/components/BlogList";
@@ -13,76 +12,89 @@ export default async function Home({
   const activeLocale = locale as Locale;
   const posts = await client.fetch(POSTS_QUERY, { locale: activeLocale });
 
-  // Use a dedicated, premium dark programming background for the hero section
-  // to ensure readability of the red heading text and prevent duplication of blog images.
-  const heroImage = "https://images.unsplash.com/photo-1607799279861-4dd421887fb3?auto=format&fit=crop&w=1920&q=80";
-
-  // Localized Hero Titles (Technical Blog Level)
-  const getHeroTitle = () => {
+  const getHeroContent = () => {
     switch (activeLocale) {
       case "hi":
-        return (
-          <>
-            आधुनिक कोड और <br />
-            आर्किटेक्चर <br />
-            की खोज
-          </>
-        );
+        return {
+          badge: "तकनीकी ब्लॉग & वास्तुकला",
+          title: "आधुनिक कोड और सिस्टम आर्किटेक्चर",
+          sub: "नेक्स्ट.जेएस, सैनिटी सीएमएस, और आधुनिक वेब विकास के बारे में गहन लेख और गाइड।",
+        };
       case "de":
-        return (
-          <>
-            MODERNEN CODE <br />
-            & ARCHITEKTUR <br />
-            ENTDECKEN
-          </>
-        );
+        return {
+          badge: "TECH BLOG & ARCHITEKTUR",
+          title: "Moderne Code & Systemarchitektur",
+          sub: "Tiefgehende Artikel und Anleitungen zu Next.js, Sanity CMS und moderner Webentwicklung.",
+        };
       case "es":
-        return (
-          <>
-            EXPLORANDO <br />
-            CÓDIGO Y <br />
-            ARQUITECTURA
-          </>
-        );
+        return {
+          badge: "BLOG DE TECNOLOGÍA Y ARQUITECTURA",
+          title: "Código Moderno y Arquitectura de Sistemas",
+          sub: "Artículos y guías profundas sobre Next.js, Sanity CMS y desarrollo web moderno.",
+        };
       default:
-        return (
-          <>
-            EXPLORING <br />
-            MODERN CODE & <br />
-            ARCHITECTURE
-          </>
-        );
+        return {
+          badge: "TECH BLOG & ARCHITECTURE",
+          title: "Exploring Modern Code & System Architecture",
+          sub: "Deep dives, production guides, and tutorials on Next.js, Sanity Studio v4, TypeScript, and modern web infrastructure.",
+        };
     }
   };
 
-  return (
-    <main className="grow w-full bg-white transition-colors duration-150">
-      {/* Technical Blog Hero Section */}
-      <section className="relative w-full min-h-[70vh] lg:min-h-[90vh] flex items-center justify-center overflow-hidden bg-zinc-950">
-        {/* Full screen background cover photo */}
-        <div className="absolute inset-0 w-full h-full">
-          <Image
-            src={heroImage}
-            alt="Code and Development Background"
-            fill
-            className="object-cover"
-            priority
-            unoptimized
-          />
-          {/* Dark overlay filter to make the red text pop and look premium */}
-          <div className="absolute inset-0 bg-black/50"></div>
-        </div>
+  const hero = getHeroContent();
 
-        {/* Hero Title Overlay */}
-        <div className="relative z-10 max-w-5xl mx-auto px-6 text-center pt-24 pb-12">
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-widest text-[#e31c1c] uppercase leading-tight select-none drop-shadow-sm">
-            {getHeroTitle()}
+  return (
+    <main className="grow w-full bg-zinc-950 text-white min-h-screen">
+      {/* Modern Developer Hero Banner */}
+      <section className="relative w-full py-20 lg:py-28 overflow-hidden bg-linear-to-b from-zinc-950 via-zinc-900 to-zinc-950 border-b border-zinc-800/80">
+        {/* Ambient Glow */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-150 h-75 bg-red-600/10 blur-[120px] rounded-full pointer-events-none" />
+
+        <div className="relative z-10 max-w-5xl mx-auto px-6 text-center space-y-6">
+          {/* Badge */}
+          <div className="inline-flex items-center space-x-2 bg-red-500/10 border border-red-500/30 px-3.5 py-1.5 rounded-full text-red-400 font-mono text-[10px] font-bold uppercase tracking-widest">
+            <span className="w-2 h-2 rounded-full bg-red-500 animate-ping" />
+            <span>{hero.badge}</span>
+          </div>
+
+          {/* Heading */}
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight text-white font-sans max-w-4xl mx-auto leading-tight">
+            {hero.title}
           </h1>
+
+          {/* Subtitle */}
+          <p className="text-sm sm:text-lg text-zinc-400 font-normal max-w-2xl mx-auto leading-relaxed">
+            {hero.sub}
+          </p>
+
+          {/* Stat Pills */}
+          <div className="pt-6 flex flex-wrap items-center justify-center gap-8 font-mono text-xs text-zinc-400 border-t border-zinc-800/80 max-w-lg mx-auto">
+            <div>
+              <span className="block text-xl font-bold text-white">{posts?.length || 0}</span>
+              <span className="text-[10px] uppercase text-zinc-500 tracking-wider">
+                {activeLocale === "hi" ? "प्रकाशित लेख" : "ARTICLES"}
+              </span>
+            </div>
+            <div className="h-8 w-px bg-zinc-800" />
+            <div>
+              <span className="block text-xl font-bold text-white">4</span>
+              <span className="text-[10px] uppercase text-zinc-500 tracking-wider">
+                {activeLocale === "hi" ? "समर्थित भाषाएँ" : "LOCALES"}
+              </span>
+            </div>
+            <div className="h-8 w-px bg-zinc-800" />
+            <div>
+              <span className="block text-xl font-bold text-white">100%</span>
+              <span className="text-[10px] uppercase text-zinc-500 tracking-wider">
+                {activeLocale === "hi" ? "डायनामिक सैनिटी सीएमएस" : "DYNAMIC CMS"}
+              </span>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Main Blog Asymmetric Grid Section */}
-      <section className="max-w-7xl mx-auto px-8 py-20 bg-white">
+      {/* Main Dynamic Blog Content Section */}
+      <section className="max-w-7xl mx-auto px-6 py-16 bg-zinc-950">
         <BlogList posts={posts} locale={activeLocale} />
       </section>
     </main>

@@ -1,4 +1,4 @@
-import {defineType, defineField, SlugValidationContext} from 'sanity'
+import {defineType, defineField} from 'sanity'
 
 export const postType = defineType({
   name: 'post',
@@ -29,9 +29,37 @@ export const postType = defineType({
     }),
 
     defineField({
+      name: 'body',
+      title: 'Body Content',
+      type: 'array',
+      of: [{type: 'block'}],
+    }),
+
+    defineField({
+      name: 'seo',
+      title: 'SEO Settings',
+      type: 'object',
+      fields: [
+        defineField({
+          name: 'metaTitle',
+          title: 'Meta Title',
+          type: 'string',
+        }),
+        defineField({
+          name: 'metaDescription',
+          title: 'Meta Description',
+          type: 'text',
+        }),
+      ],
+    }),
+
+    defineField({
       name: 'image',
       title: 'Image',
       type: 'image',
+      options: {
+        hotspot: true,
+      },
     }),
 
     defineField({
