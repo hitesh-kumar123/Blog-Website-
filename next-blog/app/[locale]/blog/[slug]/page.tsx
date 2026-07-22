@@ -24,9 +24,9 @@ export default async function BlogDetails({ params }: Props) {
   const relatedPosts = await client.fetch(RELATED_POSTS_QUERY, { slug, locale: activeLocale });
 
   // If the post is not found in the current language, check fallback options
-  if (!post) {
+  if (!post || !post._id || !post.title) {
     const englishPost = await client.fetch(POST_QUERY, { slug, locale: "en" });
-    if (englishPost) {
+    if (englishPost && englishPost._id && englishPost.title) {
       redirect(`/en/blog/${slug}`);
     }
 
@@ -56,7 +56,7 @@ export default async function BlogDetails({ params }: Props) {
     : null;
 
   return (
-    <main className="flex-1 w-full bg-zinc-950 text-white pb-24 transition-colors duration-150">
+    <main className="flex-1 w-full bg-[#18120F] text-[#F2F0ED] pb-24 transition-colors duration-150">
       {/* Dynamic translations for Language Switcher */}
       <TranslationSetter translations={post.translations || []} />
 
@@ -68,7 +68,7 @@ export default async function BlogDetails({ params }: Props) {
         {/* Back Link */}
         <Link
           href={`/${activeLocale}`}
-          className="inline-flex items-center space-x-2 font-mono text-xs font-bold uppercase tracking-widest text-zinc-400 hover:text-white transition-colors mb-8"
+          className="inline-flex items-center space-x-2 font-mono text-xs font-bold uppercase tracking-widest text-[#8a8175] hover:text-[#F2F0ED] transition-colors mb-8"
         >
           <span>&larr;</span>
           <span>{activeLocale === "hi" ? "वापस लेखों पर जाएं" : "BACK TO ARTICLES"}</span>
@@ -76,19 +76,19 @@ export default async function BlogDetails({ params }: Props) {
 
         {/* Header Metadata */}
         <div className="space-y-6 mb-12">
-          <div className="flex items-center space-x-3 font-mono text-xs font-bold text-red-500 uppercase tracking-widest">
-            <span className="bg-red-500/10 border border-red-500/30 px-3 py-1 rounded-md">ENGINEERING</span>
-            <span>•</span>
+          <div className="flex items-center space-x-3 font-mono text-xs font-bold text-[#E31C1C] uppercase tracking-widest">
+            <span className="bg-[#211A16] border border-[#E31C1C]/30 px-3 py-1 rounded-md">ENGINEERING</span>
+            <span className="text-[#B08D57]">•</span>
             <span>{readTime} {activeLocale === "hi" ? "मिनट पठन" : "MIN READ"}</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight text-white">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight text-[#F2F0ED]">
             {post.title}
           </h1>
 
           {/* Author Header Bar */}
-          <div className="flex items-center space-x-4 pt-6 border-t border-zinc-800">
-            <div className="w-11 h-11 rounded-full bg-red-600 overflow-hidden flex items-center justify-center font-mono font-bold text-sm text-white shrink-0 shadow-md">
+          <div className="flex items-center space-x-4 pt-6 border-t border-[#B08D57]/15">
+            <div className="w-11 h-11 rounded-full bg-[#E31C1C] overflow-hidden flex items-center justify-center font-mono font-bold text-sm text-[#F2F0ED] shrink-0">
               {authorImageUrl ? (
                 <Image
                   src={authorImageUrl}
@@ -102,10 +102,10 @@ export default async function BlogDetails({ params }: Props) {
               )}
             </div>
             <div>
-              <p className="text-sm font-bold text-white font-mono">
+              <p className="text-sm font-bold text-[#F2F0ED] font-mono">
                 {post.author?.name || "Anonymous Engineer"}
               </p>
-              <p className="text-xs text-zinc-400 font-mono mt-0.5">
+              <p className="text-xs text-[#8a8175] font-mono mt-0.5">
                 {formattedDate}
               </p>
             </div>
@@ -114,7 +114,7 @@ export default async function BlogDetails({ params }: Props) {
 
         {/* Cover Image */}
         {post.image && (
-          <div className="relative aspect-video w-full rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-900 mb-12 shadow-2xl">
+          <div className="relative aspect-video w-full rounded-xl overflow-hidden border border-[#B08D57]/15 bg-[#211A16] mb-12">
             <Image
               src={urlFor(post.image).width(1200).height(675).url()}
               alt={post.title}
@@ -127,7 +127,7 @@ export default async function BlogDetails({ params }: Props) {
         )}
 
         {/* Article Body */}
-        <div className="prose prose-invert max-w-none text-zinc-300 text-base sm:text-lg font-sans leading-relaxed space-y-6">
+        <div className="prose prose-invert max-w-none text-[#DCD7CE] text-base sm:text-lg font-sans leading-relaxed space-y-6 prose-headings:text-[#F2F0ED] prose-strong:text-[#F2F0ED] prose-a:text-[#E31C1C] prose-a:no-underline hover:prose-a:text-[#ff4444] prose-code:text-[#B08D57] prose-blockquote:border-l-[#B08D57] prose-blockquote:text-[#a39a8d]">
           {post.description?.split("\n\n").map((paragraph: string, index: number) => (
             <p key={index} className="leading-relaxed font-normal">
               {paragraph}
@@ -137,8 +137,8 @@ export default async function BlogDetails({ params }: Props) {
 
         {/* Author Bio Box */}
         {post.author && (
-          <div className="mt-16 p-8 rounded-2xl border border-zinc-800 bg-zinc-900/60 backdrop-blur-md flex flex-col sm:flex-row items-center sm:items-start gap-6 shadow-lg">
-            <div className="w-16 h-16 shrink-0 rounded-2xl bg-red-600 overflow-hidden flex items-center justify-center font-mono font-bold text-lg text-white shadow-md">
+          <div className="mt-16 p-8 rounded-xl border border-[#B08D57]/15 bg-[#211A16] backdrop-blur-md flex flex-col sm:flex-row items-center sm:items-start gap-6">
+            <div className="w-16 h-16 shrink-0 rounded-xl bg-[#E31C1C] overflow-hidden flex items-center justify-center font-mono font-bold text-lg text-[#F2F0ED]">
               {authorImageUrl ? (
                 <Image
                   src={authorImageUrl}
@@ -152,10 +152,10 @@ export default async function BlogDetails({ params }: Props) {
               )}
             </div>
             <div className="text-center sm:text-left space-y-2">
-              <h3 className="text-sm font-mono font-bold text-white uppercase tracking-wider">
+              <h3 className="text-sm font-mono font-bold text-[#F2F0ED] uppercase tracking-wider">
                 {activeLocale === "hi" ? "लेखक के बारे में:" : "WRITTEN BY"} {post.author.name}
               </h3>
-              <p className="text-xs text-zinc-400 font-sans leading-relaxed">
+              <p className="text-xs text-[#a39a8d] font-sans leading-relaxed">
                 {post.author.bio || (activeLocale === "hi"
                   ? "सॉफ्टवेयर इंजीनियरिंग, वेब आर्किटेक्चर और आधुनिक फ्रेमवर्क में अनुभव साझा करने वाले डेवलपर।"
                   : "Software Engineer sharing insights on modern web architecture, Next.js, and Sanity Studio.")}
@@ -167,9 +167,9 @@ export default async function BlogDetails({ params }: Props) {
 
       {/* Related Stories */}
       {relatedPosts && relatedPosts.length > 0 && (
-        <section className="mt-24 border-t border-zinc-800 pt-16">
+        <section className="mt-24 border-t border-[#B08D57]/15 pt-16">
           <div className="max-w-7xl mx-auto px-6 space-y-8">
-            <h2 className="text-2xl font-bold font-mono text-white border-l-4 border-red-600 pl-4">
+            <h2 className="text-2xl font-bold font-mono text-[#F2F0ED] border-l-4 border-[#B08D57] pl-4">
               {activeLocale === "hi" ? "संबंधित लेख" : "RELATED STORIES"}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

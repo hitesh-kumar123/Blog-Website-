@@ -19,7 +19,7 @@ export default function ReadingProgressBar() {
   }, []);
 
   return (
-    <div className="fixed top-[80px] left-0 w-full h-[4px] bg-gray-100 dark:bg-zinc-900 z-50">
+    <div className="fixed top-20 left-0 w-full h-1 bg-gray-100 dark:bg-zinc-900 z-50">
       <div
         className="h-full bg-red-600 transition-all duration-75 ease-out"
         style={{ width: `${progress}%` }}

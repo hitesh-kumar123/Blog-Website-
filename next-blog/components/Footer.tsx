@@ -58,45 +58,48 @@ export default function Footer({ locale: localeProp }: FooterProps) {
   }[locale];
 
   return (
-    <footer id="community" className="w-full bg-zinc-950 border-t border-zinc-800 text-zinc-400 font-mono text-xs">
+    <footer
+      id="community"
+      className="w-full bg-[#18120F] border-t border-[#B08D57]/20 text-[#DCD7CE]/70 font-mono text-xs"
+    >
       <div className="max-w-7xl mx-auto px-6 py-16 space-y-12">
         {/* Top Grid */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
           {/* Brand Col */}
           <div className="md:col-span-4 space-y-4">
             <Link href={localizedHome} className="flex items-center space-x-3 group">
-              <span className="w-8 h-8 rounded-lg bg-linear-to-tr from-red-600 to-rose-400 flex items-center justify-center text-white font-black text-sm shadow-md">
+              <span className="w-8 h-8 rounded-md bg-[#E31C1C] flex items-center justify-center text-[#F2F0ED] font-black text-sm transition-colors group-hover:bg-[#6E0F14]">
                 &lt;/&gt;
               </span>
-              <span className="text-xl font-black lowercase tracking-tight text-white">
+              <span className="text-xl font-black lowercase tracking-tight text-[#F2F0ED]">
                 codelab
               </span>
             </Link>
-            <p className="text-xs text-zinc-500 font-sans leading-relaxed">
+            <p className="text-xs text-[#8a8175] font-sans leading-relaxed">
               {content.tagline}
             </p>
           </div>
 
           {/* Tech Stack Links */}
           <div className="md:col-span-3 space-y-3">
-            <h4 className="text-white font-bold uppercase tracking-wider text-[11px]">
+            <h4 className="text-[#F2F0ED] font-bold uppercase tracking-wider text-[11px]">
               {content.techStack}
             </h4>
-            <ul className="space-y-2 text-zinc-500 font-mono text-[11px]">
-              <li className="hover:text-white transition-colors">NEXT.JS 16 (APP ROUTER)</li>
-              <li className="hover:text-white transition-colors">SANITY STUDIO V4</li>
-              <li className="hover:text-white transition-colors">TYPESCRIPT 5.x</li>
-              <li className="hover:text-white transition-colors">TAILWIND CSS V4</li>
+            <ul className="space-y-2 text-[#8a8175] font-mono text-[11px]">
+              <li className="hover:text-[#F2F0ED] transition-colors">NEXT.JS 16 (APP ROUTER)</li>
+              <li className="hover:text-[#F2F0ED] transition-colors">SANITY STUDIO V4</li>
+              <li className="hover:text-[#F2F0ED] transition-colors">TYPESCRIPT 5.x</li>
+              <li className="hover:text-[#F2F0ED] transition-colors">TAILWIND CSS V4</li>
             </ul>
           </div>
 
           {/* Newsletter Box */}
-          <div className="md:col-span-5 space-y-4 bg-zinc-900/60 p-6 rounded-2xl border border-zinc-800">
+          <div className="md:col-span-5 space-y-4 bg-[#211A16] p-6 rounded-md border border-[#B08D57]/20">
             <div>
-              <h4 className="text-white font-bold uppercase tracking-wider text-[11px]">
+              <h4 className="text-[#F2F0ED] font-bold uppercase tracking-wider text-[11px]">
                 {content.newsletterTitle}
               </h4>
-              <p className="text-xs text-zinc-400 font-sans mt-1">
+              <p className="text-xs text-[#8a8175] font-sans mt-1">
                 {content.newsletterSub}
               </p>
             </div>
@@ -104,11 +107,11 @@ export default function Footer({ locale: localeProp }: FooterProps) {
               <input
                 type="email"
                 placeholder={content.emailPlaceholder}
-                className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3.5 py-2 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-red-500"
+                className="w-full bg-[#18120F] border border-[#B08D57]/20 rounded-md px-3.5 py-2 text-xs text-[#F2F0ED] placeholder-[#5c554c] focus:outline-none focus:border-[#E31C1C] transition-colors"
               />
               <button
                 type="submit"
-                className="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold text-xs uppercase tracking-wider transition-colors shrink-0 cursor-pointer"
+                className="px-4 py-2 rounded-md bg-[#E31C1C] hover:bg-[#6E0F14] text-[#F2F0ED] font-bold text-xs uppercase tracking-wider transition-colors shrink-0 cursor-pointer"
               >
                 {content.subscribe}
               </button>
@@ -116,13 +119,16 @@ export default function Footer({ locale: localeProp }: FooterProps) {
           </div>
         </div>
 
+        {/* Signature brass tick — matches Header + blog page rule */}
+        <div className="h-0.5 w-7 bg-[#B08D57]" />
+
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] text-zinc-600">
+        <div className="pt-8 border-t border-[#B08D57]/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] text-[#5c554c]">
           <p>© {new Date().getFullYear()} CODELAB ARCHITECTURE. {content.rights}</p>
           <div className="flex items-center space-x-6">
-            <span className="hover:text-zinc-400 cursor-pointer">GITHUB</span>
-            <span className="hover:text-zinc-400 cursor-pointer">TWITTER</span>
-            <span className="hover:text-zinc-400 cursor-pointer">DISCORD</span>
+            <span className="hover:text-[#DCD7CE] cursor-pointer transition-colors">GITHUB</span>
+            <span className="hover:text-[#DCD7CE] cursor-pointer transition-colors">TWITTER</span>
+            <span className="hover:text-[#DCD7CE] cursor-pointer transition-colors">DISCORD</span>
           </div>
         </div>
       </div>

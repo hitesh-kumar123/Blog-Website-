@@ -1,6 +1,6 @@
 export const POSTS_QUERY = `*[_type == "post" && (language == "en" || !defined(language) || !(_id in *[_type == "translation.metadata"].translations[].value._ref))] | order(publishedAt desc){
   _id,
-  "translation": *[_type == "translation.metadata" && (references(^._id) || references(string::split(^._id, "drafts.")[1]) || references("drafts." + ^._id))][0].translations[_key == $locale].value->{
+  "translation": *[_type == "translation.metadata" && (references(^._id) || references(string::split(^._id, "drafts.")[1]) || references("drafts." + ^._id))][0].translations[language == $locale || _key == $locale][0].value->{
     _id,
     title,
     description,
@@ -36,9 +36,9 @@ export const POSTS_QUERY = `*[_type == "post" && (language == "en" || !defined(l
   "author": coalesce(translation.author, author)
 }`;
 
-export const POST_QUERY = `*[_type == "post" && slug.current == $slug][0]{
+export const POST_QUERY = `*[_type == "post" && slug.current == $slug && (language == $locale || language == "en" || !defined(language))] | order(select(language == $locale => 0, 1))[0]{
   "base": *,
-  "translation": *[_type == "translation.metadata" && (references(^._id) || references(string::split(^._id, "drafts.")[1]) || references("drafts." + ^._id))][0].translations[_key == $locale].value->{
+  "translation": *[_type == "translation.metadata" && (references(^._id) || references(string::split(^._id, "drafts.")[1]) || references("drafts." + ^._id))][0].translations[language == $locale || _key == $locale][0].value->{
     _id,
     title,
     description,
@@ -53,7 +53,7 @@ export const POST_QUERY = `*[_type == "post" && slug.current == $slug][0]{
     }
   },
   "translations": *[_type == "translation.metadata" && (references(^._id) || references(string::split(^._id, "drafts.")[1]) || references("drafts." + ^._id))][0].translations[]{
-    "language": _key,
+    "language": coalesce(language, _key),
     "slug": coalesce(value->slug.current, ^.slug.current)
   }
 } | {
@@ -70,7 +70,7 @@ export const POST_QUERY = `*[_type == "post" && slug.current == $slug][0]{
 
 export const RELATED_POSTS_QUERY = `*[_type == "post" && slug.current != $slug && (language == "en" || !defined(language) || !(_id in *[_type == "translation.metadata"].translations[].value._ref))] | order(publishedAt desc)[0...3]{
   _id,
-  "translation": *[_type == "translation.metadata" && (references(^._id) || references(string::split(^._id, "drafts.")[1]) || references("drafts." + ^._id))][0].translations[_key == $locale].value->{
+  "translation": *[_type == "translation.metadata" && (references(^._id) || references(string::split(^._id, "drafts.")[1]) || references("drafts." + ^._id))][0].translations[language == $locale || _key == $locale][0].value->{
     _id,
     title,
     description,

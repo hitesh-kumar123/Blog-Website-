@@ -33,9 +33,9 @@ export default async function RootLayout({
   return (
     <html
       lang={activeLocale}
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased overflow-x-hidden`}
     >
-      <body className="min-h-full flex flex-col bg-white text-black transition-colors duration-150">
+      <body className="min-h-full flex flex-col bg-[#18120F] text-[#F2F0ED] transition-colors duration-150 overflow-x-hidden">
         <Header locale={activeLocale} />
         <div className="flex-1 w-full flex flex-col">
           {children}

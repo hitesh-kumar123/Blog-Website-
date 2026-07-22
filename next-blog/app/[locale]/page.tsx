@@ -44,48 +44,52 @@ export default async function Home({
   const hero = getHeroContent();
 
   return (
-    <main className="grow w-full bg-zinc-950 text-white min-h-screen">
-      {/* Modern Developer Hero Banner */}
-      <section className="relative w-full py-20 lg:py-28 overflow-hidden bg-linear-to-b from-zinc-950 via-zinc-900 to-zinc-950 border-b border-zinc-800/80">
-        {/* Ambient Glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-150 h-75 bg-red-600/10 blur-[120px] rounded-full pointer-events-none" />
+    <main className="grow w-full bg-[#18120F] text-[#F2F0ED] min-h-screen">
+      {/* Hero Banner */}
+      <section className="relative w-full py-20 lg:py-28 overflow-hidden border-b border-[#B08D57]/15">
+        {/* Ambient Glow — red core, faint brass ring, no flat radial default */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-150 h-75 bg-[#E31C1C]/10 blur-[120px] rounded-full pointer-events-none" />
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-100 h-40 bg-[#B08D57]/5 blur-[100px] rounded-full pointer-events-none" />
 
         <div className="relative z-10 max-w-5xl mx-auto px-6 text-center space-y-6">
           {/* Badge */}
-          <div className="inline-flex items-center space-x-2 bg-red-500/10 border border-red-500/30 px-3.5 py-1.5 rounded-full text-red-400 font-mono text-[10px] font-bold uppercase tracking-widest">
-            <span className="w-2 h-2 rounded-full bg-red-500 animate-ping" />
+          <div className="inline-flex items-center space-x-2 bg-[#211A16] border border-[#E31C1C]/30 px-3.5 py-1.5 rounded-full text-[#E31C1C] font-mono text-[10px] font-bold uppercase tracking-widest">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E31C1C] opacity-60" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#E31C1C]" />
+            </span>
             <span>{hero.badge}</span>
           </div>
 
           {/* Heading */}
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight text-white font-sans max-w-4xl mx-auto leading-tight">
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight text-[#F2F0ED] font-sans max-w-4xl mx-auto leading-tight">
             {hero.title}
           </h1>
 
           {/* Subtitle */}
-          <p className="text-sm sm:text-lg text-zinc-400 font-normal max-w-2xl mx-auto leading-relaxed">
+          <p className="text-sm sm:text-lg text-[#a39a8d] font-normal max-w-2xl mx-auto leading-relaxed">
             {hero.sub}
           </p>
 
           {/* Stat Pills */}
-          <div className="pt-6 flex flex-wrap items-center justify-center gap-8 font-mono text-xs text-zinc-400 border-t border-zinc-800/80 max-w-lg mx-auto">
+          <div className="pt-6 flex flex-wrap items-center justify-center gap-8 font-mono text-xs text-[#8a8175] border-t border-[#B08D57]/15 max-w-lg mx-auto">
             <div>
-              <span className="block text-xl font-bold text-white">{posts?.length || 0}</span>
-              <span className="text-[10px] uppercase text-zinc-500 tracking-wider">
+              <span className="block text-xl font-bold text-[#F2F0ED]">{posts?.length || 0}</span>
+              <span className="text-[10px] uppercase text-[#8a8175] tracking-wider">
                 {activeLocale === "hi" ? "प्रकाशित लेख" : "ARTICLES"}
               </span>
             </div>
-            <div className="h-8 w-px bg-zinc-800" />
+            <div className="h-8 w-px bg-[#B08D57]/20" />
             <div>
-              <span className="block text-xl font-bold text-white">4</span>
-              <span className="text-[10px] uppercase text-zinc-500 tracking-wider">
+              <span className="block text-xl font-bold text-[#F2F0ED]">4</span>
+              <span className="text-[10px] uppercase text-[#8a8175] tracking-wider">
                 {activeLocale === "hi" ? "समर्थित भाषाएँ" : "LOCALES"}
               </span>
             </div>
-            <div className="h-8 w-px bg-zinc-800" />
+            <div className="h-8 w-px bg-[#B08D57]/20" />
             <div>
-              <span className="block text-xl font-bold text-white">100%</span>
-              <span className="text-[10px] uppercase text-zinc-500 tracking-wider">
+              <span className="block text-xl font-bold text-[#F2F0ED]">100%</span>
+              <span className="text-[10px] uppercase text-[#8a8175] tracking-wider">
                 {activeLocale === "hi" ? "डायनामिक सैनिटी सीएमएस" : "DYNAMIC CMS"}
               </span>
             </div>
@@ -94,7 +98,7 @@ export default async function Home({
       </section>
 
       {/* Main Dynamic Blog Content Section */}
-      <section className="max-w-7xl mx-auto px-6 py-16 bg-zinc-950">
+      <section className="max-w-7xl mx-auto px-6 py-16">
         <BlogList posts={posts} locale={activeLocale} />
       </section>
     </main>
